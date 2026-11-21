@@ -36,7 +36,7 @@ function Navbar(){
       </button>
     </div>
     <AnimatePresence>{open&&<motion.nav id="mobile-navigation" initial={{height:0,opacity:0,y:-8}} animate={{height:'auto',opacity:1,y:0}} exit={{height:0,opacity:0,y:-8}} transition={{duration:.28,ease:[0.22,1,0.36,1]}} className="overflow-hidden border-t border-[#650D32]/8 bg-[#FFF9F6]/96 shadow-[0_16px_35px_rgba(101,13,50,.08)] backdrop-blur-xl md:hidden">
-      <div className="flex flex-col items-center px-5 py-3">{navItems.map((item,i)=><motion.a key={item.href} initial={{opacity:0,y:-6}} animate={{opacity:1,y:0}} transition={{delay:i*.045,duration:.22}} onClick={()=>setOpen(false)} href={item.href} className="w-full border-b border-[#650D32]/8 py-3.5 text-center text-sm font-bold text-ink transition hover:text-wine">{item.label}</motion.a>)}</div>
+      <div className="flex flex-col items-center px-5 py-3">{navItems.map((item,i)=><motion.a key={item.href} initial={{opacity:0,y:-6}} animate={{opacity:1,y:0}} transition={{delay:i*.045,duration:.22}} onClick={(event)=>{event.preventDefault();setOpen(false);document.body.style.overflow='';window.setTimeout(()=>{const target=document.querySelector(item.href);if(target){target.scrollIntoView({behavior:'smooth',block:'start'});window.history.replaceState(null,'',item.href)}},280)}} href={item.href} className="w-full border-b border-[#650D32]/8 py-3.5 text-center text-sm font-bold text-ink transition hover:text-wine">{item.label}</motion.a>)}</div>
     </motion.nav>}</AnimatePresence>
   </header>
 }
@@ -111,7 +111,7 @@ export default function App(){
     const handleScroll=()=>setShowTop(window.scrollY>600)
     const handleAnchorClick=(event)=>{
       const link=event.target.closest('a[href^="#"]')
-      if(!link) return
+      if(!link || link.closest('#mobile-navigation')) return
       const target=document.querySelector(link.getAttribute('href'))
       if(!target) return
       event.preventDefault()
