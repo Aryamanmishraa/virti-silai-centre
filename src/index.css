@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -159,6 +158,10 @@ header nav a:hover::after {
   background: linear-gradient(135deg,#f1dfd7 0%,#e9d8cf 55%,#f7ebe5 100%) !important;
 }
 
+#tailor {
+  background-image: linear-gradient(135deg, rgba(255,255,255,.52), rgba(248,232,233,.34));
+}
+
 #reviews {
   background: radial-gradient(circle at 50% 20%,#9a5661 0%,#7A3E43 38%,#50212b 100%) !important;
 }
@@ -199,4 +202,80 @@ header nav a:hover::after {
   border-radius: 50%;
   box-shadow: inset 0 0 0 55px rgba(201,166,107,.025);
   pointer-events: none;
+}
+
+/* Mobile-first balancing and overflow protection */
+html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
+body { padding-bottom: env(safe-area-inset-bottom); }
+
+@media (max-width: 767px) {
+  section { scroll-margin-top: 65px; }
+  .hero-section > div:last-child > div:first-child { text-align: center; }
+  .hero-section > div:last-child > div:first-child > div:first-child { justify-content: center; }
+  .hero-section > div:last-child > div:first-child p { margin-inline: auto; }
+  .hero-section > div:last-child > div:first-child .mt-7.flex.flex-wrap { justify-content: center; }
+  #services > div > div:first-child { text-align: center; }
+  #services > div > div:first-child > p { margin-inline: auto; }
+  #services h2, #rates h2, #guide h2, #reviews h2, #contact h2 { margin-inline: auto; }
+  #services > div > div:first-child,
+  #rates > div > div:first-child,
+  #guide > div > div:last-child,
+  #reviews > div,
+  #contact > div > div:first-child { text-align: center; }
+  #rates > div > div:first-child > div { margin-inline: auto; }
+  #guide > div > div:last-child > div:first-child { margin-inline: auto; }
+  #guide > div > div:last-child > div:first-child p,
+  #guide > div > div:last-child > div:first-child h2 { text-align: center; }
+  #tailor { padding-block: 64px; }
+  #tailor h2 { font-size: clamp(2.75rem, 12vw, 3.5rem); }
+  #tailor p { text-wrap: balance; }
+  #guide > div { text-align: center; }
+  #guide > div > div:last-child { text-align: center; }
+  #guide > div > div:last-child > div { margin-inline: auto; }
+  #guide > div > div:last-child > div > div { text-align: left; }
+  .hero-section { padding-top: 64px; }
+  .hero-section > div:last-child { padding-block: 34px 48px; }
+  .hero-section h1 { max-width: 100%; letter-spacing: -.025em; }
+  .hero-section .hero-3d { width: min(100%, 420px); margin-inline: auto; }
+  .hero-section .hero-image {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 420px;
+    border-width: 7px;
+    border-radius: 180px 180px 22px 22px;
+  }
+  .hero-decoration-left { left: -28px; }
+  .hero-decoration-right { right: -18px; }
+  #services, #rates, #guide, #reviews, #contact { padding-block: 72px; }
+  #services h2, #rates h2, #guide h2, #reviews blockquote, #contact h2 {
+    text-wrap: balance;
+  }
+  .premium-card:hover { transform: translateY(-4px); }
+  .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+  .footer-brand, .footer-links, .footer-contact { text-align: center; }
+  .footer-brand img { margin-inline: auto; }
+  .footer-brand p { margin-inline: auto; }
+  .footer-links nav { align-items: center; }
+  .footer-contact > div > a:first-child { justify-content: center; }
+  .footer-contact > div { display: flex; flex-direction: column; align-items: center; }
+  .footer-contact p { justify-content: center; max-width: 280px; text-align: center; }
+}
+
+@media (max-width: 360px) {
+  .hero-section h1 { font-size: clamp(2.75rem, 13.5vw, 3.25rem); }
+  .hero-section .hero-image { width: calc(100% - 8px); }
+  .footer-grid { gap: 30px; }
+}
+
+@media (hover: none) {
+  .premium-card:hover, .hero-3d:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }

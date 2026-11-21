@@ -7,10 +7,10 @@ export const navItems = [
 ]
 
 export const services = [
-  { icon: Shirt, title:'Blouse Stitching', text:'Carefully fitted blouses with basic, lined and neck-design options.', note:'Starting from ₹250', popular:true, image:'/blouse-stitching.png' },
-  { icon: Ruler, title:'Kurti / Tunic', text:'Custom kurti and tunic stitching with personalised fitting options.', note:'Custom fitting +₹50', popular:false, image:'/kurtis-tunic.png' },
-  { icon: Layers, title:'Salwar Suit', text:'Kurta and bottom stitching, with optional lining for a neat finish.', note:'Starting from ₹650', popular:false, image:'/salwar-suit.png' },
-  { icon: Scissors, title:'Alterations', text:'Basic fitting adjustments and alterations for everyday garments.', note:'Starting from ₹50', popular:false, image:'/alterations.png' }
+  { icon: Shirt, title:'Blouse Stitching', text:'Carefully fitted blouses with basic, lined and neck-design options.', note:'Starting from ₹250', popular:true, image:'/blouse-stitching.webp' },
+  { icon: Ruler, title:'Kurti / Tunic', text:'Custom kurti and tunic stitching with personalised fitting options.', note:'Custom fitting +₹50', popular:false, image:'/kurtis-tunic.webp' },
+  { icon: Layers, title:'Salwar Suit', text:'Kurta and bottom stitching, with optional lining for a neat finish.', note:'Starting from ₹650', popular:false, image:'/salwar-suit.webp' },
+  { icon: Scissors, title:'Alterations', text:'Basic fitting adjustments and alterations for everyday garments.', note:'Starting from ₹50', popular:false, image:'/alterations.webp' }
 ]
 
 export const rates = [

@@ -1,5 +1,6 @@
 export const siteConfig = {
   name: 'Virti Silai Centre',
+  ownerName: 'Mrs. Chandni Mishra',
   tagline: 'Boutique tailoring, thoughtfully made',
   phone: '+91 77018 72790',
   whatsapp: '917701872790',
