@@ -15,6 +15,7 @@ export const services = [
 
 export const rates = [
   { name:'Basic Cotton Blouse', price:'₹250', detail:'Basic blouse stitching', popular:false },
+  { name:'Ready to Wear Saree', price:'₹250', detail:'Ready-to-wear saree stitching', popular:false },
   { name:'Blouse with Lining Included', price:'₹350', detail:'Stitching with lining', popular:true },
   { name:'Neck Design', price:'₹50', detail:'Additional charge per design', popular:false, addon:true },
   { name:'Kurti / Tunic Stitching', price:'Contact for Price', detail:'Custom stitching · final price on enquiry', popular:false },
